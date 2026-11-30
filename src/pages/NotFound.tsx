@@ -1,23 +1,42 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 const NotFound = () => {
-  const location = useLocation();
-
   useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
+    const previousTitle = document.title;
+    document.title = 'Stránka nenalezena | AUTO LAUKÓ';
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+
+    return () => {
+      document.title = previousTitle;
+      robots.remove();
+    };
+  }, []);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-gray-600">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
-          Return to Home
+    <main className="flex min-h-screen items-center justify-center bg-background px-6">
+      <div className="max-w-xl py-16">
+        <p className="eyebrow">AUTO LAUKÓ · Chyba 404</p>
+        <h1 className="mb-6 text-4xl font-medium">
+          Tuhle stránku jsme nenašli
+        </h1>
+        <p className="mb-8 text-lg leading-relaxed text-muted-foreground">
+          Adresa může být neúplná nebo už neplatí. Vraťte se na úvodní stránku,
+          případně nám zavolejte a domluvte si návštěvu.
+        </p>
+        <a href="/" className="action-primary">
+          Přejít na úvod
+        </a>
+        <a
+          href="tel:+420777801118"
+          className="mt-4 flex min-h-11 w-fit items-center text-primary"
+        >
+          +420 777 801 118
         </a>
       </div>
-    </div>
+    </main>
   );
 };
 

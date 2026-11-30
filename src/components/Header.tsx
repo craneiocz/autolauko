@@ -1,44 +1,79 @@
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Menu, Phone, X } from 'lucide-react';
 import logoAuto from '@/assets/logo-auto.png';
 
+const links = [
+  { href: '#sluzby', label: 'Služby' },
+  { href: '#o-nas', label: 'O nás' },
+  { href: '#pneuservis', label: 'Pneuservis' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+
 const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border">
-      <div className="container-custom">
-        <div className="flex items-center justify-between py-4">
-          <div className="flex items-center gap-3">
-            <img src={logoAuto} alt="AUTO LAUKO logo" className="h-12 w-auto" />
-            <div className="text-2xl font-bold text-primary text-glow font-['Orbitron']">
-              AUTO
-            </div>
-            <div className="text-2xl font-bold text-foreground text-glow font-['Orbitron']">
-              LAUKÓ
-            </div>			
-
-          </div>
-          
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#pneuservis" className="text-muted-foreground hover:text-primary transition-colors">
-              Služby
-            </a>
-            <a href="#o-nas" className="text-muted-foreground hover:text-primary transition-colors">
-              O nás
-            </a>
-            <a href="#reference" className="text-muted-foreground hover:text-primary transition-colors">
-              Reference
-            </a>
-            <a href="#kontakt" className="text-muted-foreground hover:text-primary transition-colors">
-              Kontakt
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a href="tel:+420777801118" className="flex items-center gap-2 text-primary hover:text-accent transition-colors">
-              <Phone className="w-4 h-4" />
-              <span className="hidden sm:inline">+420 777 801 118</span>
-            </a>
-          </div>
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <a href="#main" className="skip-link">
+        Přejít k obsahu
+      </a>
+      <div className="container-custom header-row">
+        <a href="#" className="brand" aria-label="AUTO LAUKÓ – úvod">
+          <img src={logoAuto} alt="" width="80" height="42" />
+          <span>
+            <span className="brand-accent">AUTO</span> LAUKÓ
+          </span>
+        </a>
+        <div className="header-actions">
+          <a
+            href="tel:+420777801118"
+            className="header-phone"
+            aria-label="Zavolat na +420 777 801 118"
+          >
+            <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
+            <span>777 801 118</span>
+          </a>
+          <button
+            ref={menuButton}
+            type="button"
+            className="menu-button"
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation"
+            aria-label={menuOpen ? 'Zavřít navigaci' : 'Otevřít navigaci'}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? (
+              <X size={22} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Menu size={22} strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </button>
         </div>
+        <nav
+          id="site-navigation"
+          className="site-nav"
+          aria-label="Hlavní navigace"
+          data-open={menuOpen}
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );
