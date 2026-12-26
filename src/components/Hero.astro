@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import {
   ArrowUpRight,
   Car,
@@ -33,7 +34,6 @@ const services = [
           <h1>Autoservis a pneuservis v Brně-Černovicích</h1>
           <p class="hero-description">
             Opravy vozidel, diagnostika, příprava na STK a přezutí pneumatik.
-            Zavolejte a domluvíme termín návštěvy.
           </p>
           <div class="hero-actions">
             <a href="tel:+420777801118" class="action-primary">
@@ -47,7 +47,7 @@ const services = [
           </div>
         </div>
         <div id="sluzby" class="hero-services">
-          <h2>Autoservis: s čím vám pomůžeme</h2>
+          <h2>Služby autoservisu</h2>
           <ul>
             {services.map(({ icon: Icon, text }) => (
               <li>
@@ -58,12 +58,16 @@ const services = [
           </ul>
         </div>
         <figure class="hero-visual">
-          <img
-            src={heroImage.src}
+          <Image
+            src={heroImage}
+            widths={[320, 400, heroImage.width]}
+            sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1264px) calc(50vw - 56px), 576px"
+            format="webp"
             alt="Vůz s otevřenou kapotou v autoservisní dílně"
-            width="600"
-            height="600"
+            width={heroImage.width}
+            height={heroImage.width}
             fetchpriority="high"
+            loading="eager"
           />
           <figcaption>
             <Car size={20} stroke-width={1.5} aria-hidden="true" />

@@ -1,0 +1,74 @@
+---
+import 'vanilla-cookieconsent/dist/cookieconsent.css';
+---
+
+<script>
+  import * as CookieConsent from 'vanilla-cookieconsent';
+  import { createAnalyticsController } from '../lib/analytics.js';
+
+  const analytics = createAnalyticsController(window, document);
+  function applyConsent() {
+    analytics.updateConsent(CookieConsent.acceptedCategory('analytics'));
+  }
+
+  void CookieConsent.run({
+    revision: 1,
+    cookie: { name: 'autolauko_consent', expiresAfterDays: 180, sameSite: 'Lax' },
+    guiOptions: {
+      consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true },
+      preferencesModal: { layout: 'box', equalWeightButtons: true },
+    },
+    onConsent: applyConsent,
+    onChange: applyConsent,
+    categories: {
+      necessary: { enabled: true, readOnly: true },
+      analytics: { autoClear: { cookies: [{ name: /^_ga/ }, { name: /^_ga/, domain: '.autolauko.cz', path: '/' }] } },
+    },
+    language: {
+      default: 'cs',
+      translations: {
+        cs: {
+          consentModal: {
+            title: 'Cookies',
+            description: 'S vaším souhlasem měříme návštěvnost pomocí Google Analytics. <a href="/cookies/">Více informací</a>.',
+            acceptAllBtn: 'Přijmout',
+            acceptNecessaryBtn: 'Odmítnout',
+          },
+          preferencesModal: {
+            title: 'Nastavení cookies',
+            acceptAllBtn: 'Povolit vše',
+            acceptNecessaryBtn: 'Odmítnout volitelné',
+            savePreferencesBtn: 'Uložit výběr',
+            closeIconLabel: 'Zavřít',
+            sections: [
+              { title: 'Nezbytné', description: 'Ukládáme vaši volbu souhlasu na 180 dní. Tato cookie neslouží k měření návštěvnosti.', linkedCategory: 'necessary' },
+              { title: 'Měření návštěvnosti', description: 'Google Analytics měří návštěvy stránek a kliknutí na telefon, e-mail či navigaci. Analytické cookies používáme až po souhlasu, nejdéle na 180 dní. Reklamní funkce jsou vypnuté.', linkedCategory: 'analytics' },
+              { title: 'Další informace', description: 'Souhlas lze kdykoliv změnit v patičce webu. <a href="/cookies/">Cookies a měření návštěvnosti</a>.' },
+            ],
+          },
+        },
+      },
+    },
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const link = target?.closest<HTMLAnchorElement>('a[href]');
+    if (link) analytics.trackLink(link.href);
+  });
+</script>
+
+<style is:global>
+  #cc-main {
+    --cc-font-family: var(--font-system);
+    --cc-modal-border-radius: 1.25rem;
+    --cc-btn-border-radius: 0.75rem;
+    --cc-bg: #191a1c; --cc-primary-color: #f6f5f3; --cc-secondary-color: #b5b7bc;
+    --cc-btn-primary-bg: #ffcc00; --cc-btn-primary-color: #0e0f10; --cc-btn-primary-border-color: #ffcc00;
+    --cc-btn-primary-hover-bg: #ffdd57; --cc-btn-primary-hover-color: #0e0f10; --cc-btn-primary-hover-border-color: #ffdd57;
+    --cc-btn-secondary-bg: #252629; --cc-btn-secondary-color: #f6f5f3; --cc-btn-secondary-border-color: #777e8b;
+    --cc-btn-secondary-hover-bg: #34363b; --cc-btn-secondary-hover-color: #f6f5f3; --cc-btn-secondary-hover-border-color: #b5b7bc;
+    --cc-cookie-category-block-bg: #252629; --cc-cookie-category-block-hover-bg: #34363b;
+    --cc-separator-border-color: #34363b; --cc-toggle-on-bg: #ffcc00;
+  }
+</style>

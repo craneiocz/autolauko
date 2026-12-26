@@ -1,5 +1,6 @@
 ---
 import '../index.css';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title?: string;
@@ -96,13 +97,9 @@ const businessSchema = {
     />
     <meta name="author" content="AUTO LAUKÓ" />
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Informace o webu pro AI asistenty" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Orbitron:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="AUTO LAUKÓ" />
     <meta
@@ -145,5 +142,6 @@ const businessSchema = {
   </head>
   <body>
     <slot />
+    <CookieConsent />
   </body>
 </html>

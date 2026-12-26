@@ -1,11 +1,9 @@
 ---
-import { ArrowUpRight, Mail, MapPin, Phone } from '@lucide/astro';
+import { Mail, MapPin, Phone } from '@lucide/astro';
 
 interface Props { standalone?: boolean; }
 const { standalone = false } = Astro.props;
 
-const directions =
-  'https://www.google.com/maps/dir/?api=1&destination=M%C3%ADrov%C3%A1+795%2F40%2C+Brno-%C4%8Cernovice';
 const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795/40, 618 00 Brno-Černovice, Česko')}&z=16&hl=cs&output=embed`;
 ---
 
@@ -16,11 +14,8 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795
     <div class="container-custom">
       <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <p class="section-label">Kontakt</p>
-          <h2 class="section-title mt-4">{standalone ? 'Zavolejte nebo napište' : 'Domluvme si termín'}</h2>
-          <p class="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            {standalone ? 'Telefon pro objednání, e-mail pro vaše dotazy a mapa příjezdu do dílny.' : 'Termín návštěvy si rezervujte telefonicky.'}
-          </p>
+          {!standalone && <p class="section-label">Kontakt</p>}
+          <h2 class:list={['section-title', { 'mt-4': !standalone }]}>{standalone ? 'Objednání' : 'Domluvme si termín'}</h2>
           <a
             class="mt-8 inline-flex min-h-12 items-center gap-3 text-2xl font-medium text-primary sm:text-3xl"
             href="tel:+420777801118"
@@ -45,17 +40,37 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795
           </a>
           <div class="mt-8 border-t border-border pt-6">
             <h3 class="font-medium">Termín po telefonické domluvě</h3>
-            <p class="mt-2 text-muted-foreground">
-              Aktuální dostupnost ověřte před cestou.
-            </p>
           </div>
-          {standalone ? <div class="mt-8 border-t border-border pt-6">
+          {standalone && <div class="mt-8 border-t border-border pt-6">
             <h3 class="font-medium">Firemní údaje</h3>
             <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-muted-foreground">
               <dt>Název servisu</dt><dd>AUTO LAUKÓ</dd>
               <dt>IČO</dt><dd>17815240</dd>
             </dl>
-          </div> : <a class="action-text mt-6 text-primary underline underline-offset-4" href="/kontakt/">Všechny kontakty a firemní údaje</a>}
+          </div>}
+          {standalone && <div class="payment-section mt-8 border-t border-border pt-6">
+            <h3 class="font-medium">Platební údaje</h3>
+            <div class="payment-row">
+              <div>
+                <dl class="payment-details">
+                  <div><dt>Číslo účtu</dt><dd>215572903/0600</dd></div>
+                  <div><dt>IBAN</dt><dd>CZ49 0600 0000 0002 1557 2903</dd></div>
+                </dl>
+                <a class="action-text mt-3 text-primary underline underline-offset-4" href="/images/qr-platba.png" download="auto-lauko-qr-platba.png">Uložit QR kód</a>
+              </div>
+              <figure class="payment-qr">
+                <img
+                  src="/images/qr-platba.svg"
+                  alt="QR platba na účet 215572903/0600 v CZK, bez předvyplněné částky"
+                  width="148"
+                  height="148"
+                  loading="lazy"
+                />
+                <figcaption>QR platba</figcaption>
+              </figure>
+            </div>
+          </div>}
+          {!standalone && <a class="action-text mt-6 text-primary underline underline-offset-4" href="/kontakt/">Kontaktní údaje</a>}
         </div>
         <div class="rounded-2xl border border-border bg-background p-6 sm:p-8">
           <MapPin
@@ -64,7 +79,7 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795
             aria-hidden="true"
           />
           <h3 class="mt-6 text-2xl font-medium">
-            Najdete nás v Černovicích
+            Adresa
           </h3>
           <address class="mt-4 text-lg not-italic leading-relaxed text-muted-foreground">
             AUTO LAUKÓ
@@ -85,20 +100,56 @@ const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795
               allowfullscreen
             ></iframe>
           </div>
-          <a
-            class="mt-6 inline-flex min-h-12 items-center gap-3 rounded-lg bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-accent"
-            href={directions}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Naplánovat cestu
-            <ArrowUpRight
-              class="h-5 w-5"
-              stroke-width={1.5}
-              aria-hidden="true"
-            />
-          </a>
         </div>
       </div>
     </div>
   </section>
+
+<style>
+  .payment-section {
+    container-type: inline-size;
+  }
+  .payment-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    margin-block-start: 1.5rem;
+  }
+  .payment-details {
+    display: grid;
+    gap: 1rem;
+  }
+  .payment-details dt {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.8125rem;
+    letter-spacing: 0.015em;
+  }
+  .payment-details dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .payment-qr {
+    inline-size: 9.25rem;
+    max-inline-size: 100%;
+  }
+  .payment-qr img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0.75rem;
+  }
+  .payment-qr figcaption {
+    margin-block-start: 0.5rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  @container (min-width: 26rem) {
+    .payment-row {
+      grid-template-columns: minmax(0, 1fr) 9.25rem;
+    }
+  }
+</style>

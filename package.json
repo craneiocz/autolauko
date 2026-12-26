@@ -16,8 +16,12 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@alexcarol/astro-llms-txt": "0.1.2",
+    "@astrojs/sitemap": "3.7.8",
+    "@itsmatteomanf/astro-robots-txt": "0.3.2",
     "@lucide/astro": "^1.96.0",
-    "astro": "7.5.3"
+    "astro": "7.5.3",
+    "vanilla-cookieconsent": "3.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

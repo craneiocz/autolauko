@@ -36,10 +36,8 @@ const services = [
     <div class="container-custom">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Péče o kola</p>
           <h2>{detailed ? 'Přezutí pneumatik a servis kol' : 'Pneuservis Brno-Černovice'}</h2>
         </div>
-        <p>Přezutí na další sezónu i pomoc při defektu.</p>
       </div>
       <div class="tire-grid">
         {services.map(({ icon: Icon, title, description, detail }) => (
@@ -51,7 +49,7 @@ const services = [
         ))}
       </div>
       {!detailed && <a class="action-text mt-6 text-primary" href="/pneuservis-brno-cernovice/">
-        Pneuservis Brno – služby a ceník
+        Služby a ceník pneuservisu
         <ArrowUpRight size={18} aria-hidden="true" />
       </a>}
     </div>
