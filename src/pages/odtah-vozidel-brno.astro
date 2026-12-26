@@ -7,7 +7,6 @@ import { ArrowUpRight, MapPin, Phone } from '@lucide/astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Header from '../components/Header.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import FAQ from '../components/FAQ.astro';
 import PriceList from '../components/PriceList.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
@@ -20,12 +19,7 @@ const photos = [
 const preparation = [
   { title: 'Místo vyzvednutí', text: 'Přesná adresa nebo poloha z mapy a informace o přístupu k vozidlu.' },
   { title: 'Údaje o vozidle', text: 'Značka, model, přibližná hmotnost a technický stav. Důležité je, zda lze vůz nastartovat, řídit a zda se kola volně otáčejí.' },
-  { title: 'Cíl převozu', text: 'Uveďte adresu nebo místo vyložení vozidla.' },
-];
-const faqs = [
-  { question: 'Kolik odtah stojí?', answer: 'Výpočet a příklad najdete v ceníku výše. Celkovou nabídku včetně případné manipulace a dalších nákladů potvrdíme před výjezdem.' },
-  { question: 'Kam vyjíždíte a kdy jste k dispozici?', answer: 'Vyjíždíme z Brna-Černovic. Možnost výjezdu na konkrétní místo a termín ověřte telefonicky.' },
-  { question: 'Jaká vozidla můžete převézt?', answer: 'Možnost převozu potvrdíme podle rozměrů, hmotnosti a stavu vozidla. Tyto údaje potřebujeme před objednáním.' },
+  { title: 'Kam vůz odvézt', text: 'Uveďte adresu nebo místo vyložení vozidla.' },
 ];
 const structuredData = [
   {
@@ -69,7 +63,7 @@ const structuredData = [
               </a>
               <a class="action-text" href="#cenik">Ceník odtahu <ArrowUpRight size={18} aria-hidden="true" /></a>
             </div>
-            <p class="tow-location"><MapPin size={18} aria-hidden="true" /> Výjezdy a termín po telefonické domluvě</p>
+            <p class="tow-location"><MapPin size={18} aria-hidden="true" /> Odtah po telefonické domluvě</p>
           </div>
           <figure class="tow-main-photo">
             <Image
@@ -88,7 +82,7 @@ const structuredData = [
     <section id="pred-odtahem" class="section-padding about-section">
       <div class="container-custom">
         <div class="section-heading">
-          <div><h2>Údaje pro objednání odtahu</h2></div>
+          <div><h2>Objednání odtahu</h2></div>
         </div>
         <ol class="tow-preparation" role="list">
           {preparation.map((item, index) => <li>
@@ -114,13 +108,12 @@ const structuredData = [
       <div class="container-custom editorial-grid">
         <div><h2>Převoz do autoservisu</h2></div>
         <div class="about-copy">
-          <p class="section-lead">Při převozu do naší dílny lze domluvit také navazující servis.</p>
-          <p>V AUTO LAUKÓ se věnujeme <a href="/#sluzby" class="text-primary underline underline-offset-4">opravám vozidel, diagnostice a přípravě na STK</a>. Péči o kola najdete na <a href="/pneuservis-brno-cernovice/" class="text-primary underline underline-offset-4">stránce pneuservisu Brno-Černovice</a>.</p>
+          <p class="section-lead">Vůz můžeme odvézt přímo do naší dílny.</p>
+          <p>Domluvíme <a href="/#sluzby" class="text-primary underline underline-offset-4">opravu, diagnostiku nebo přípravu na STK</a>. K dispozici je také <a href="/pneuservis-brno-cernovice/" class="text-primary underline underline-offset-4">pneuservis</a>.</p>
         </div>
       </div>
     </section>
     <PriceList service="towing" />
-    <FAQ items={faqs} />
     <Contact />
   </main>
   <Footer />

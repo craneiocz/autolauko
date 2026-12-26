@@ -42,13 +42,15 @@ test('homepage contains the complete content before JavaScript runs', () => {
   assert.match(html, /<html[^>]+lang="cs"/);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
   for (const text of [
-    'Autoservis a pneuservis v Brně-Černovicích', 'Servis a opravy vozidel', 'Příprava na STK',
+    'Autoservis a pneuservis v Brně-Černovicích', 'Opravy vozidel', 'Příprava na STK',
     'Diagnostika', 'Klimatizace', 'Tažná zařízení', 'Přezutí pneumatik',
-    'Často kladené otázky', 'Domluvme si termín', 'Mírová 795/40',
+    'Objednání', 'Mírová 795/40',
   ]) assert.ok(html.includes(text), `Missing static content: ${text}`);
   assert.match(html, /href="tel:\+420777801118"/);
   assert.match(html, /href="mailto:servis@autolauko.cz"/);
-  assert.equal((html.match(/<details(?:\s|>)/g) ?? []).length, 3);
+  for (const page of [html, tireHtml, towHtml]) {
+    assert.doesNotMatch(page, /Často kladené otázky|<details(?:\s|>)/);
+  }
   assert.doesNotMatch(html, /<astro-island|id="root"|\/src\/main\.tsx|react-dom/);
 });
 
@@ -111,7 +113,7 @@ test('pneuservis has its own static content, metadata and structured data', () =
   assert.match(tireHtml, /<title>Pneuservis Brno – přezutí pneumatik v Černovicích/);
   assert.match(tireHtml, /rel="canonical" href="https:\/\/www\.autolauko\.cz\/pneuservis-brno-cernovice\/"/);
   assert.match(tireHtml, /property="og:url" content="https:\/\/www\.autolauko\.cz\/pneuservis-brno-cernovice\/"/);
-  for (const text of ['Přezutí pneumatik', 'Geometrie kol', 'Jak návštěva probíhá', 'Můžu u vás nechat pneumatiky přes sezónu?', 'IČO: 17815240']) {
+  for (const text of ['Přezutí pneumatik', 'Geometrie kol', 'Jak návštěva probíhá', 'IČO: 17815240']) {
     assert.ok(tireHtml.includes(text), `Missing tire service content: ${text}`);
   }
   const schemas = [...tireHtml.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
@@ -188,5 +190,4 @@ test('towing page has its own SEO, real photo exports and deferred gallery', () 
   assert.equal(service.provider['@id'], schemas.find((schema) => schema['@type'] === 'AutoRepair')['@id']);
   assert.ok(html.includes('href="/odtah-vozidel-brno/"'));
   assert.ok(sitemapContent.includes('<loc>https://www.autolauko.cz/odtah-vozidel-brno/</loc>'));
-  assert.equal((towHtml.match(/<details(?:\s|>)/g) ?? []).length, 3);
 });

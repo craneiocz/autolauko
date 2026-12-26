@@ -15,7 +15,7 @@ import {
 import heroImage from '@/assets/hero-garage-modern.jpg';
 
 const services = [
-  { icon: Wrench, text: 'Servis a opravy vozidel' },
+  { icon: Wrench, text: 'Opravy vozidel' },
   { icon: ClipboardCheck, text: 'Příprava na STK' },
   { icon: Gauge, text: 'Diagnostika' },
   { icon: CircleDot, text: 'Pneuservis' },
@@ -38,10 +38,10 @@ const services = [
           <div class="hero-actions">
             <a href="tel:+420777801118" class="action-primary">
               <Phone size={18} stroke-width={1.5} aria-hidden="true" />
-              Zavolat a domluvit termín
+              Objednat servis
             </a>
             <a href="/kontakt/" class="action-text">
-              Kde nás najdete
+              Kontakt
               <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
             </a>
           </div>
@@ -56,6 +56,18 @@ const services = [
               </li>
             ))}
           </ul>
+          <nav class="service-shortcuts" aria-label="Další služby">
+            <a href="/pneuservis-brno-cernovice/">
+              <CircleDot size={20} stroke-width={1.5} aria-hidden="true" />
+              Pneuservis
+              <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
+            </a>
+            <a href="/odtah-vozidel-brno/">
+              <Truck size={20} stroke-width={1.5} aria-hidden="true" />
+              Odtah vozidel
+              <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
         <figure class="hero-visual">
           <Image
@@ -90,9 +102,49 @@ const services = [
           </p>
         </div>
         <a href="/kontakt/" class="action-text">
-          Kontakt a příjezd
+          Kontakt
           <ArrowUpRight size={18} stroke-width={1.5} aria-hidden="true" />
         </a>
       </div>
     </div>
   </section>
+
+<style>
+  .service-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block-start: 1rem;
+  }
+  .service-shortcuts a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 3.5rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid hsl(var(--input));
+    border-radius: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .service-shortcuts svg {
+    flex-shrink: 0;
+    color: hsl(var(--primary));
+  }
+  .service-shortcuts svg:last-child {
+    margin-inline-start: auto;
+  }
+  .service-shortcuts a:hover {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--card));
+    color: hsl(var(--primary));
+  }
+  .service-shortcuts a:active {
+    opacity: 0.72;
+  }
+  @media (max-width: 960px) {
+    .service-shortcuts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

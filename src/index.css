@@ -556,60 +556,6 @@
     grid-template-columns: 1fr 1.35fr;
     gap: 64px;
   }
-  .faq-section {
-    background: hsl(var(--card));
-    border-block: 1px solid hsl(var(--border));
-  }
-  .faq-list details {
-    border-block-end: 1px solid hsl(var(--border));
-  }
-  .faq-list details:first-child {
-    border-block-start: 1px solid hsl(var(--border));
-  }
-  .faq-list summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-block: 20px;
-    cursor: pointer;
-    list-style: none;
-    font-weight: 500;
-  }
-  .faq-list summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq-list summary:hover {
-    color: hsl(var(--primary));
-  }
-  .faq-indicator {
-    display: block;
-    position: relative;
-    inline-size: 16px;
-    block-size: 16px;
-    flex-shrink: 0;
-  }
-  .faq-indicator::before,
-  .faq-indicator::after {
-    content: '';
-    position: absolute;
-    background: currentColor;
-    top: 7px;
-    left: 1px;
-    inline-size: 14px;
-    block-size: 1px;
-  }
-  .faq-indicator::after {
-    transform: rotate(90deg);
-  }
-  details[open] .faq-indicator::after {
-    display: none;
-  }
-  .faq-list details > p {
-    padding-block-end: 20px;
-    color: hsl(var(--muted-foreground));
-    font-size: 0.9375rem;
-  }
   .site-footer {
     border-block-start: 1px solid hsl(var(--border));
     padding-block-start: 48px;
@@ -906,9 +852,6 @@
     flex-wrap: wrap;
     gap: 8px;
     padding: 16px 20px;
-  }
-  .faq-list summary {
-    font-size: 0.9375rem;
   }
   .footer-grid {
     grid-template-columns: 1fr;

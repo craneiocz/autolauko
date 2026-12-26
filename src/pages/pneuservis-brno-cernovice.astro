@@ -6,30 +6,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Header from '../components/Header.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import TireService from '../components/TireService.astro';
-import FAQ from '../components/FAQ.astro';
 import PriceList from '../components/PriceList.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
 
 const pageUrl = new URL('/pneuservis-brno-cernovice/', Astro.site).href;
-const faqs = [
-  {
-    question: 'Kolik přezutí stojí a jak dlouho trvá?',
-    answer: 'Základní sazby najdete v ceníku výše. Délku návštěvy a konkrétní nabídku upřesníme podle rozměru kol a rozsahu práce.',
-  },
-  {
-    question: 'Lze opravit každou poškozenou pneumatiku?',
-    answer: 'Rozhodne kontrola poškození. Pokud oprava není možná, probereme s vámi další postup.',
-  },
-  {
-    question: 'Můžu u vás nechat pneumatiky přes sezónu?',
-    answer: 'Uskladnění je potřeba předem potvrdit podle aktuální kapacity.',
-  },
-];
 const steps = [
   { title: 'Rezervace termínu', text: 'Podle potřebné práce domluvíme čas návštěvy.' },
-  { title: 'Přivezete vůz a připravenou sadu', text: 'Přivezte druhou sadu a adaptér k bezpečnostním šroubům, pokud je používáte.' },
-  { title: 'Provedení servisu', text: 'Případné další poškození s vámi probereme před jeho řešením.' },
+  { title: 'Příjezd', text: 'Přivezte druhou sadu a adaptér k bezpečnostním šroubům, pokud je používáte.' },
+  { title: 'Přezutí', text: 'Pokud zjistíme další poškození, opravu s vámi nejdřív domluvíme.' },
 ];
 const structuredData = [
   {
@@ -66,7 +51,7 @@ const structuredData = [
         <div class="tire-page-grid">
           <div>
             <h1>Pneuservis Brno<br />Černovice</h1>
-            <p class="tire-page-lead">Přezutí pneumatik, vyvážení a péče o kola.</p>
+            <p class="tire-page-lead">Přezutí pneumatik, vyvážení a geometrie kol.</p>
             <p class="tire-page-description">Termíny po předchozím objednání.</p>
             <div class="hero-actions">
               <a class="action-primary" href="tel:+420777801118">
@@ -92,7 +77,7 @@ const structuredData = [
           </figure>
         </div>
           <aside class="tire-preparation">
-            <h2>Co nám říct do telefonu</h2>
+            <h2>Při objednání uveďte</h2>
             <ul role="list">
               <li><span>01</span> Značku a model vozu.</li>
               <li><span>02</span> Rozměr pneumatik uvedený na bočnici.</li>
@@ -120,13 +105,11 @@ const structuredData = [
         <div><h2>Vibrace ve volantu</h2></div>
         <div class="about-copy">
           <p>Chvění volantu při jízdě může souviset s nevyváženými koly. Vyvážení a geometrie řeší odlišné věci; popis potíží nám pomůže určit, co zkontrolovat.</p>
-          <p>Potřebujete vůz dopravit do dílny? Informujte se na <a class="text-primary underline underline-offset-4" href="/odtah-vozidel-brno/">odtah vozidel v Brně</a>.</p>
-          <p>Při dalších závadách je k dispozici také autoservis. <a class="text-primary underline underline-offset-4" href="/#sluzby">Prohlédněte si nabídku autoservisu.</a></p>
+          <p>Nepojízdný vůz můžeme <a class="text-primary underline underline-offset-4" href="/odtah-vozidel-brno/">odtáhnout</a>. Další opravy domluvíte v <a class="text-primary underline underline-offset-4" href="/#sluzby">autoservisu</a>.</p>
         </div>
       </div>
     </section>
     <PriceList service="tires" />
-    <FAQ items={faqs} />
     <Contact />
   </main>
   <Footer />
