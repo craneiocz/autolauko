@@ -1,0 +1,49 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import logoAuto from '@/assets/logo-auto.png';
+---
+
+<footer class="site-footer">
+    <div class="container-custom">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand">
+            <img src={logoAuto.src} alt="" width="80" height="42" />
+            <span>
+              <span class="brand-accent">AUTO</span> LAUKÓ
+            </span>
+          </a>
+          <p>
+            Autoservis v Brně-Černovicích.
+            <br />
+            Návštěva po telefonické domluvě.
+          </p>
+        </div>
+        <nav aria-label="Navigace v patičce">
+          <a href="/#sluzby">Služby</a>
+          <a href="/#o-nas">O nás</a>
+          <a href="/pneuservis-brno-cernovice/">Pneuservis Brno</a>
+          <a href="/odtah-vozidel-brno/">Odtah vozidel Brno</a>
+          <a href="/kontakt/">Kontakt</a>
+        </nav>
+        <div class="footer-contact">
+          <a href="tel:+420777801118">
+            +420 777 801 118
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a href="mailto:servis@autolauko.cz">servis@autolauko.cz</a>
+          <p>
+            Mírová 795/40
+            <br />
+            Brno-Černovice
+            <br />
+            IČO: 17815240
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© {new Date().getFullYear()} AUTO LAUKÓ</p>
+        <p>Servis a opravy vozidel</p>
+      </div>
+    </div>
+  </footer>

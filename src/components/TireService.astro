@@ -1,0 +1,58 @@
+---
+import { ArrowUpRight, CircleDot, Gauge, Package, Wrench } from '@lucide/astro';
+
+interface Props { detailed?: boolean; }
+const { detailed = false } = Astro.props;
+
+const services = [
+  {
+    icon: CircleDot,
+    title: 'Přezutí pneumatik',
+    description: 'Výměna letních a zimních pneumatik včetně vyvážení kol.',
+    detail: 'Pneumatiky vyměníme na discích a kola vyvážíme. Máte-li druhou sadu už na discích, domluvte výměnu kompletních kol.',
+  },
+  {
+    icon: Wrench,
+    title: 'Opravy pneumatik',
+    description: 'Kontrola poškození a domluva možností opravy defektu.',
+    detail: 'Posoudíme místo a rozsah poškození i celkový stav pneumatiky. Ne každý defekt je možné opravit.',
+  },
+  {
+    icon: Gauge,
+    title: 'Geometrie kol',
+    description: 'Kontrola a nastavení geometrie kol.',
+    detail: 'Geometrie řeší nastavení kol. Na nerovnoměrné opotřebení pneumatik nebo táhnutí vozu do strany nás upozorněte při objednání.',
+  },
+  {
+    icon: Package,
+    title: 'Skladování pneumatik',
+    description: 'Na možnosti uskladnění pneumatik se informujte telefonicky.',
+    detail: 'Dostupnou kapacitu a podmínky uskladnění ověřte předem, než sadu přivezete.',
+  },
+];
+---
+
+<section id="pneuservis" class="section-padding tire-section">
+    <div class="container-custom">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Péče o kola</p>
+          <h2>{detailed ? 'Přezutí pneumatik a servis kol' : 'Pneuservis Brno-Černovice'}</h2>
+        </div>
+        <p>Přezutí na další sezónu i pomoc při defektu.</p>
+      </div>
+      <div class="tire-grid">
+        {services.map(({ icon: Icon, title, description, detail }) => (
+          <article class="tire-item">
+            <Icon size={28} stroke-width={1.5} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{detailed ? detail : description}</p>
+          </article>
+        ))}
+      </div>
+      {!detailed && <a class="action-text mt-6 text-primary" href="/pneuservis-brno-cernovice/">
+        Pneuservis Brno – služby a ceník
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>}
+    </div>
+  </section>

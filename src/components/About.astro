@@ -1,0 +1,49 @@
+---
+import { ClipboardCheck, MapPin, Phone } from '@lucide/astro';
+---
+
+<section id="o-nas" class="section-padding about-section">
+    <div class="container-custom">
+      <div class="about-intro">
+        <div>
+          <p class="eyebrow">O nás</p>
+          <h2>
+            Váš autoservis <br />v Černovicích
+          </h2>
+        </div>
+        <div class="about-copy">
+          <p class="section-lead">
+            Svítící kontrolka, nezvyklý zvuk nebo plánovaná údržba? Při objednání uveďte,
+            co na autě pozorujete a kdy se potíže objevují.
+          </p>
+          <p>
+            Vedle oprav se věnujeme také klimatizacím a tažným zařízením.
+            Rozsah práce pro konkrétní vůz upřesníme při objednání.
+          </p>
+        </div>
+      </div>
+      <div class="about-facts">
+        <div>
+          <Phone size={24} stroke-width={1.5} aria-hidden="true" />
+          <div>
+            <h3>Popis závady</h3>
+            <p>Pomůže model vozu a okolnosti potíží.</p>
+          </div>
+        </div>
+        <div>
+          <ClipboardCheck size={24} stroke-width={1.5} aria-hidden="true" />
+          <div>
+            <h3>Příprava na STK</h3>
+            <p>Při objednání uveďte termín technické kontroly.</p>
+          </div>
+        </div>
+        <div>
+          <MapPin size={24} stroke-width={1.5} aria-hidden="true" />
+          <div>
+            <h3>Příjezd do dílny</h3>
+            <p><a href="/kontakt/" class="underline underline-offset-4">Adresa a mapa na kontaktní stránce.</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

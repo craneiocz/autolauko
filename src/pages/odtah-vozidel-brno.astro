@@ -1,0 +1,150 @@
+---
+import { ArrowUpRight, MapPin, Phone } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from '../components/Header.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import PriceList from '../components/PriceList.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const pageUrl = new URL('/odtah-vozidel-brno/', Astro.site).href;
+const photos = [
+  { src: '/images/odtah/prevoz-vozu.webp', width: 1536, height: 1024, alt: 'Stříbrný osobní vůz na plošině žlutomodré odtahovky' },
+  { src: '/images/odtah/odtahovka-zepredu.webp', width: 1122, height: 1402, alt: 'Žlutá odtahovka Iveco zepředu v dílně' },
+];
+const preparation = [
+  { title: 'Místo vyzvednutí', text: 'Přesná adresa nebo poloha z mapy a informace o přístupu k vozidlu.' },
+  { title: 'Údaje o vozidle', text: 'Značka, model, přibližná hmotnost a technický stav. Důležité je, zda lze vůz nastartovat, řídit a zda se kola volně otáčejí.' },
+  { title: 'Cíl převozu', text: 'Uveďte adresu nebo místo vyložení vozidla.' },
+];
+const faqs = [
+  { question: 'Kolik odtah stojí?', answer: 'Výpočet a příklad najdete v ceníku výše. Celkovou nabídku včetně případné manipulace a dalších nákladů potvrdíme před výjezdem.' },
+  { question: 'Kam vyjíždíte a kdy jste k dispozici?', answer: 'Vyjíždíme z Brna-Černovic. Možnost výjezdu na konkrétní místo a termín ověřte telefonicky.' },
+  { question: 'Jaká vozidla můžete převézt?', answer: 'Možnost převozu potvrdíme podle rozměrů, hmotnosti a stavu vozidla. Tyto údaje potřebujeme před objednáním.' },
+];
+const structuredData = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', '@id': `${pageUrl}#sluzba`,
+    name: 'Odtah a převoz vozidel Brno', serviceType: 'Odtah a převoz vozidel', url: pageUrl,
+    areaServed: { '@type': 'City', name: 'Brno' },
+    description: 'Odtahová služba v Brně s výjezdem z Černovic. Převoz vozidel do servisu nebo na dohodnuté místo po telefonickém potvrzení dostupnosti a podmínek.',
+    provider: { '@id': 'https://www.autolauko.cz/#autoservis' },
+    image: new URL('/images/odtah/odtah-hero-v3.jpg', Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Úvod', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Odtah vozidel', item: pageUrl },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title="Odtah vozidel Brno – odtahová služba | AUTO LAUKÓ"
+  description="Odtah vozidel v Brně s výjezdem z Černovic. Převoz do servisu nebo na dohodnuté místo, orientační ceník. Dostupnost ověřte na +420 777 801 118."
+  socialImage="/images/odtah/odtah-hero-v3.jpg"
+  socialImageAlt="Ilustrační vizualizace odtahového vozidla AUTO LAUKÓ"
+  structuredData={structuredData}
+>
+  <Header />
+  <main id="main" tabindex="-1">
+    <section class="section-padding tow-intro">
+      <div class="container-custom">
+        <Breadcrumbs current="Odtah vozidel" />
+        <div class="tow-hero-grid">
+          <div class="tow-copy">
+            <p class="eyebrow">AUTO LAUKÓ · Brno-Černovice</p>
+            <h1>Odtahová služba<br />Brno</h1>
+            <p class="tow-lead">Odtah a převoz vozidel v Brně.</p>
+            <p class="tow-description">Vyjíždíme z Černovic. Vozidlo převezeme do servisu nebo na dohodnuté místo podle jeho technického stavu a možností naložení.</p>
+            <div class="hero-actions">
+              <a class="action-primary" href="tel:+420777801118">
+                <Phone size={18} stroke-width={1.5} aria-hidden="true" />
+                Domluvit odtah
+              </a>
+              <a class="action-text" href="#cenik">Ceník odtahu <ArrowUpRight size={18} aria-hidden="true" /></a>
+            </div>
+            <p class="tow-location"><MapPin size={18} aria-hidden="true" /> Výjezdy a termín po telefonické domluvě</p>
+          </div>
+          <figure class="tow-main-photo">
+            <img
+              src="/images/odtah/odtah-hero-v3-1536.webp"
+              srcset="/images/odtah/odtah-hero-v3-640.webp 640w, /images/odtah/odtah-hero-v3-960.webp 960w, /images/odtah/odtah-hero-v3-1536.webp 1536w"
+              sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1264px) 55vw, 660px"
+              width="1536" height="864" fetchpriority="high"
+              alt="Ilustrační vizualizace žlutomodré odtahovky AUTO LAUKÓ s osobním vozem"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="pred-odtahem" class="section-padding about-section">
+      <div class="container-custom">
+        <div class="section-heading">
+          <div><p class="eyebrow">Před odtahem</p><h2>Podklady pro objednání odtahu</h2></div>
+          <p>Přesné údaje umožní posoudit podmínky naložení a připravit cenovou nabídku.</p>
+        </div>
+        <ol class="tow-preparation" role="list">
+          {preparation.map((item, index) => <li>
+            <span class="tow-number" aria-hidden="true">0{index + 1}</span>
+            <h3>{item.title}</h3><p>{item.text}</p>
+          </li>)}
+        </ol>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container-custom">
+        <div class="section-heading"><div><p class="eyebrow">AUTO LAUKÓ</p><h2>Odtahová technika</h2></div></div>
+        <div class="tow-gallery">
+          {photos.map((photo) => <figure>
+            <a href={photo.src} aria-label={`Zobrazit fotografii: ${photo.alt}`}>
+              <img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+            </a>
+          </figure>)}
+        </div>
+      </div>
+    </section>
+    <section class="section-padding about-section">
+      <div class="container-custom editorial-grid">
+        <div><p class="eyebrow">Odtah a další péče</p><h2>Převoz do autoservisu v Brně</h2></div>
+        <div class="about-copy">
+          <p class="section-lead">Při převozu do naší dílny lze domluvit také navazující servis.</p>
+          <p>V AUTO LAUKÓ se věnujeme <a href="/#sluzby" class="text-primary underline underline-offset-4">opravám vozidel, diagnostice a přípravě na STK</a>. Péči o kola najdete na <a href="/pneuservis-brno-cernovice/" class="text-primary underline underline-offset-4">stránce pneuservisu Brno-Černovice</a>.</p>
+        </div>
+      </div>
+    </section>
+    <PriceList service="towing" />
+    <FAQ items={faqs} />
+    <Contact />
+  </main>
+  <Footer />
+</SiteLayout>
+
+<style>
+  .tow-intro { border-block-end: 1px solid hsl(var(--border)); }
+  .tow-hero-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(2.25rem, 3.8vw, 3.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+  .tow-lead { margin-block-start: 24px; font-size: 1.125rem; line-height: 1.6; }
+  .tow-description { margin-block-start: 16px; max-inline-size: 500px; color: hsl(var(--muted-foreground)); }
+  .tow-location { display: flex; gap: 8px; align-items: center; margin-block-start: 24px; color: hsl(var(--muted-foreground)); font-size: 0.8125rem; }
+  .tow-location svg { flex-shrink: 0; color: hsl(var(--primary)); }
+  .tow-main-photo, .tow-gallery figure { overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--card)); }
+  .tow-main-photo img { display: block; inline-size: 100%; block-size: auto; }
+  .tow-preparation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .tow-number { display: block; margin-block-end: 16px; font-size: 1.5rem; color: hsl(var(--primary)); }
+  .tow-preparation p { margin-block-start: 12px; color: hsl(var(--muted-foreground)); font-size: 0.9375rem; }
+  .tow-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .tow-gallery a { display: block; }
+  .tow-gallery a:focus-visible { outline-offset: -6px; }
+  .tow-gallery img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+  .tow-gallery figure:nth-child(2) img { object-position: center 63%; }
+  @media (max-width: 960px) { .tow-hero-grid { gap: 28px; } }
+  @media (max-width: 700px) {
+    .tow-hero-grid, .tow-preparation, .tow-gallery { grid-template-columns: minmax(0, 1fr); }
+    .tow-gallery img { aspect-ratio: auto; block-size: auto; }
+    .tow-gallery figure { max-inline-size: 480px; }
+  }
+</style>

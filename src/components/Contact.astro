@@ -1,0 +1,104 @@
+---
+import { ArrowUpRight, Mail, MapPin, Phone } from '@lucide/astro';
+
+interface Props { standalone?: boolean; }
+const { standalone = false } = Astro.props;
+
+const directions =
+  'https://www.google.com/maps/dir/?api=1&destination=M%C3%ADrov%C3%A1+795%2F40%2C+Brno-%C4%8Cernovice';
+const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent('Mírová 795/40, 618 00 Brno-Černovice, Česko')}&z=16&hl=cs&output=embed`;
+---
+
+<section
+    id="kontakt"
+    class="section-padding border-t border-border bg-card"
+  >
+    <div class="container-custom">
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <p class="section-label">Kontakt</p>
+          <h2 class="section-title mt-4">{standalone ? 'Zavolejte nebo napište' : 'Domluvme si termín'}</h2>
+          <p class="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
+            {standalone ? 'Telefon pro objednání, e-mail pro vaše dotazy a mapa příjezdu do dílny.' : 'Termín návštěvy si rezervujte telefonicky.'}
+          </p>
+          <a
+            class="mt-8 inline-flex min-h-12 items-center gap-3 text-2xl font-medium text-primary sm:text-3xl"
+            href="tel:+420777801118"
+          >
+            <Phone
+              class="h-5 w-5 shrink-0"
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+            +420 777 801 118
+          </a>
+          <a
+            class="mt-4 flex min-h-11 w-fit items-center gap-3 text-muted-foreground transition-colors hover:text-foreground"
+            href="mailto:servis@autolauko.cz"
+          >
+            <Mail
+              class="h-5 w-5 shrink-0"
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+            servis@autolauko.cz
+          </a>
+          <div class="mt-8 border-t border-border pt-6">
+            <h3 class="font-medium">Termín po telefonické domluvě</h3>
+            <p class="mt-2 text-muted-foreground">
+              Aktuální dostupnost ověřte před cestou.
+            </p>
+          </div>
+          {standalone ? <div class="mt-8 border-t border-border pt-6">
+            <h3 class="font-medium">Firemní údaje</h3>
+            <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-muted-foreground">
+              <dt>Název servisu</dt><dd>AUTO LAUKÓ</dd>
+              <dt>IČO</dt><dd>17815240</dd>
+            </dl>
+          </div> : <a class="action-text mt-6 text-primary underline underline-offset-4" href="/kontakt/">Všechny kontakty a firemní údaje</a>}
+        </div>
+        <div class="rounded-2xl border border-border bg-background p-6 sm:p-8">
+          <MapPin
+            class="h-6 w-6 text-muted-foreground"
+            stroke-width={1.5}
+            aria-hidden="true"
+          />
+          <h3 class="mt-6 text-2xl font-medium">
+            Najdete nás v Černovicích
+          </h3>
+          <address class="mt-4 text-lg not-italic leading-relaxed text-muted-foreground">
+            AUTO LAUKÓ
+            <br />
+            Mírová 795/40
+            <br />
+            618 00 Brno-Černovice
+          </address>
+          <div class="my-6 overflow-hidden rounded-lg border border-border">
+            <iframe
+              src={mapUrl}
+              title="Google mapa – Mírová 795/40, Brno-Černovice"
+              class="block h-72 w-full border-0 sm:h-80"
+              width="600"
+              height="320"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a
+            class="mt-6 inline-flex min-h-12 items-center gap-3 rounded-lg bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-accent"
+            href={directions}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Naplánovat cestu
+            <ArrowUpRight
+              class="h-5 w-5"
+              stroke-width={1.5}
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>

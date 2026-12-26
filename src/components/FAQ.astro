@@ -1,0 +1,41 @@
+---
+interface Props { items?: { question: string; answer: string }[]; }
+const defaultFaqs = [
+  {
+    question: 'Co uvést při objednání opravy?',
+    answer:
+      'Připravte značku a model vozu, popis závady a případná hlášení na přístrojové desce.',
+  },
+  {
+    question: 'Můžu přijet bez objednání?',
+    answer:
+      'Pracujeme podle objednávek. Před návštěvou nám prosím zavolejte a ověřte dostupnost.',
+  },
+  {
+    question: 'Jak dlouho bude oprava trvat?',
+    answer:
+      'Délka opravy závisí na konkrétní závadě a rozsahu práce. Další postup a odhad doby opravy probereme při domluvě.',
+  },
+];
+const { items: faqs = defaultFaqs } = Astro.props;
+---
+
+<section class="section-padding faq-section">
+    <div class="container-custom editorial-grid">
+      <div>
+        <p class="eyebrow">Před návštěvou</p>
+        <h2>Často kladené otázky</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>
+              {faq.question}
+              <span class="faq-indicator" aria-hidden="true" />
+            </summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>

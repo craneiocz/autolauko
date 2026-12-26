@@ -1,0 +1,149 @@
+---
+import '../index.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+  structuredData?: Record<string, unknown>[];
+}
+const {
+  title = 'Autoservis a pneuservis Brno-Černovice | AUTO LAUKÓ',
+  description = 'Autoservis a pneuservis AUTO LAUKÓ v Brně-Černovicích. Opravy vozidel, diagnostika, příprava na STK a přezutí pneumatik. Objednání: +420 777 801 118.',
+  socialImage = '/social-autolauko.jpg',
+  socialImageAlt = 'Ilustrační pohled na vůz v autoservisní dílně',
+  structuredData = [],
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImageUrl = new URL(socialImage, Astro.site).href;
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "@id": "https://www.autolauko.cz/#autoservis",
+  "name": "AUTO LAUKÓ",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "IČO",
+    "value": "17815240"
+  },
+  "url": "https://www.autolauko.cz/",
+  "telephone": "+420777801118",
+  "email": "servis@autolauko.cz",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mírová 795/40",
+    "addressLocality": "Brno-Černovice",
+    "postalCode": "618 00",
+    "addressCountry": "CZ"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Autoservis a pneuservis",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Autoservis Brno-Černovice",
+          "serviceType": "Autoservis",
+          "description": "Servis a opravy vozidel, diagnostika a příprava na STK.",
+          "provider": {
+            "@id": "https://www.autolauko.cz/#autoservis"
+          }
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pneuservis Brno-Černovice",
+          "serviceType": "Pneuservis",
+          "description": "Přezutí a vyvážení kol, opravy pneumatik a geometrie kol.",
+          "provider": {
+            "@id": "https://www.autolauko.cz/#autoservis"
+          },
+          "url": "https://www.autolauko.cz/pneuservis-brno-cernovice/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Odtah a převoz vozidel Brno",
+          "serviceType": "Odtah a převoz vozidel",
+          "url": "https://www.autolauko.cz/odtah-vozidel-brno/",
+          "provider": {
+            "@id": "https://www.autolauko.cz/#autoservis"
+          }
+        }
+      }
+    ]
+  }
+};
+---
+
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e0f10" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content={description}
+    />
+    <meta name="author" content="AUTO LAUKÓ" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Orbitron:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:locale" content="cs_CZ" />
+    <meta property="og:site_name" content="AUTO LAUKÓ" />
+    <meta
+      property="og:title"
+      content={title}
+    />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={socialImageUrl}
+    />
+    <meta
+      property="og:image:alt"
+      content={socialImageAlt}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+    <meta
+      name="twitter:description"
+      content={description}
+    />
+    <meta
+      name="twitter:image"
+      content={socialImageUrl}
+    />
+    <meta
+      name="twitter:image:alt"
+      content={socialImageAlt}
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(businessSchema).replaceAll('<', '\u003c')} />
+    {structuredData.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\u003c')} />)}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

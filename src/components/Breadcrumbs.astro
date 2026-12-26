@@ -1,0 +1,22 @@
+---
+interface Props { current: string; }
+const { current } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Drobečková navigace">
+  <ol>
+    <li><a href="/">Úvod</a></li>
+    <li><a href={Astro.url.pathname} aria-current="page">{current}</a></li>
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs { margin-block-end: 40px; font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
+  ol { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  li { display: flex; align-items: center; gap: 12px; }
+  li + li::before { content: '/' / ''; }
+  a { padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
+  [aria-current='page'] { font-weight: 600; color: hsl(var(--foreground)); }
+  @media (max-width: 700px) { .breadcrumbs { margin-block-end: 28px; } }
+  @media (forced-colors: active) { [aria-current='page'] { color: LinkText; text-decoration: underline; } }
+</style>

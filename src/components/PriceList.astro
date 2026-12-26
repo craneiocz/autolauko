@@ -1,0 +1,51 @@
+---
+interface Props { service: 'tires' | 'towing'; }
+const { service } = Astro.props;
+const tires = service === 'tires';
+const rows = tires ? [
+  { name: 'Výměna kompletních kol', detail: 'Sada 4 kol včetně vyvážení', price: 'od 800 Kč' },
+  { name: 'Přezutí pneumatik do 16″', detail: 'Sada 4 pneumatik včetně vyvážení', price: 'od 1 200 Kč' },
+  { name: 'Přezutí pneumatik 17–18″', detail: 'Sada 4 pneumatik včetně vyvážení', price: 'od 1 400 Kč' },
+  { name: 'Oprava defektu', detail: 'Za 1 pneumatiku podle rozsahu poškození', price: 'od 350 Kč' },
+  { name: 'Geometrie kol', detail: 'Podle typu vozu a rozsahu seřízení', price: 'Individuálně' },
+  { name: 'Uskladnění pneumatik', detail: 'Podle rozměru sady a dostupné kapacity', price: 'Individuálně' },
+] : [
+  { name: 'Základní sazba', detail: 'Přistavení, standardní naložení a vyložení', price: '1 000 Kč' },
+  { name: 'Kilometrovné', detail: 'Za celou trasu odtahového vozidla včetně příjezdu a návratu', price: '25 Kč / km' },
+  { name: 'Minimální cena odtahu', detail: 'Platí, pokud součet základní sazby a kilometrů vychází níže', price: '1 500 Kč' },
+  { name: 'Ztížená manipulace a čekání', detail: 'Rozsah a cenu potvrdíme před objednáním', price: 'Individuálně' },
+];
+---
+
+<section id="cenik" class="section-padding price-section" aria-labelledby="price-heading">
+  <div class="container-custom">
+    <div class="section-heading">
+      <div><p class="eyebrow">Ceník</p><h2 id="price-heading">{tires ? 'Orientační ceny pneuservisu' : 'Orientační ceny odtahu'}</h2></div>
+      <p>{tires ? 'Pro běžná osobní vozidla. Cenu upřesníme podle rozměru kol a rozsahu práce.' : 'Cena vychází ze základní sazby a celkové délky trasy. Nabídku potvrdíme před výjezdem.'}</p>
+    </div>
+    <table>
+      <caption class="sr-only">{tires ? 'Ceník pneuservisu v Kč' : 'Ceník odtahu vozidel v Kč'}</caption>
+      <thead><tr><th scope="col">Služba</th><th scope="col">Cena</th></tr></thead>
+      <tbody>{rows.map(row => <tr>
+        <th scope="row">{row.name}<span>{row.detail}</span></th>
+        <td>{row.price}</td>
+      </tr>)}</tbody>
+    </table>
+    <p class="price-note">{tires ? 'Závaží, ventilky a další materiál se účtují zvlášť. Větší rozměry kol a nestandardní pneumatiky naceníme individuálně po ověření možnosti servisu.' : 'Kilometry počítáme od dílny v Brně-Černovicích přes místo naložení a vyložení zpět do dílny. Například 40 km celkem: 1 000 Kč + 40 × 25 Kč = 2 000 Kč. Případné mýto a další náklady uvedeme v nabídce.'}</p>
+    <p class="price-note">Uvedené částky jsou orientační a v Kč. Konkrétní rozsah služby a celkovou cenu potvrdíme při objednání.</p>
+  </div>
+</section>
+
+<style>
+  .price-section { border-block: 1px solid hsl(var(--border)); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 20px 16px; border-block-end: 1px solid hsl(var(--border)); text-align: start; }
+  thead th { color: hsl(var(--muted-foreground)); font-size: 0.875rem; font-weight: 500; }
+  tbody th { font-weight: 500; }
+  th span { display: block; margin-block-start: 6px; color: hsl(var(--muted-foreground)); font-size: 0.875rem; font-weight: 400; }
+  td { color: hsl(var(--primary)); font-weight: 600; }
+  td, thead th:last-child { text-align: end; }
+  td { white-space: nowrap; }
+  .price-note { max-inline-size: 900px; margin-block-start: 20px; color: hsl(var(--muted-foreground)); font-size: 0.875rem; line-height: 1.7; }
+  @media (max-width: 480px) { th, td { padding: 16px 6px; } td { font-size: 0.875rem; } th span { font-size: 0.8125rem; } }
+</style>

@@ -1,0 +1,91 @@
+---
+import { Menu, Phone, X } from '@lucide/astro';
+import logoAuto from '@/assets/logo-auto.png';
+
+const home = Astro.url.pathname === '/' ? '' : '/';
+const links = [
+  { href: `${home}#sluzby`, label: 'Služby' },
+  { href: `${home}#o-nas`, label: 'O nás' },
+  { href: '/pneuservis-brno-cernovice/', label: 'Pneuservis' },
+  { href: '/odtah-vozidel-brno/', label: 'Odtah vozidel' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+---
+
+<header class="site-header">
+  <a href="#main" class="skip-link">Přejít k obsahu</a>
+  <div class="container-custom header-row">
+    <a href="/" class="brand" aria-label="AUTO LAUKÓ – úvod">
+      <img src={logoAuto.src} alt="" width="80" height="42" />
+      <span><span class="brand-accent">AUTO</span> LAUKÓ</span>
+    </a>
+    <div class="header-actions">
+      <a href="tel:+420777801118" class="header-phone" aria-label="Zavolat na +420 777 801 118">
+        <Phone size={18} stroke-width={1.5} aria-hidden="true" />
+        <span>777 801 118</span>
+      </a>
+      <button
+        id="navigation-toggle"
+        type="button"
+        class="menu-button"
+        popovertarget="site-navigation"
+        aria-controls="site-navigation"
+        aria-label="Navigace"
+      >
+        <Menu class="menu-open-icon" size={22} stroke-width={1.5} aria-hidden="true" />
+        <X class="menu-close-icon" size={22} stroke-width={1.5} aria-hidden="true" />
+      </button>
+    </div>
+    <nav id="site-navigation" class="site-nav" aria-label="Hlavní" popover="auto">
+      {links.map((link) => <a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const row = header?.querySelector<HTMLElement>('.header-row');
+  const navigation = document.querySelector<HTMLElement>('#site-navigation');
+  const toggle = document.querySelector<HTMLButtonElement>('#navigation-toggle');
+
+  // Older browsers keep every navigation link visible instead of a dead trigger.
+  if (header && row && navigation && toggle && 'popover' in HTMLElement.prototype) {
+    const syncToggle = () => {
+      toggle.setAttribute('aria-expanded', String(navigation.matches(':popover-open')));
+    };
+    navigation.addEventListener('toggle', syncToggle);
+    navigation.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a') && navigation.matches(':popover-open')) {
+        navigation.hidePopover();
+      }
+    });
+
+    let wide = false;
+    let previousWidth = 0;
+    const updateLayout = () => {
+      const width = row.clientWidth;
+      if (!wide && width <= previousWidth) return;
+      previousWidth = width;
+      const wasOpen = navigation.matches(':popover-open');
+      const focused = document.activeElement;
+      header.classList.add('is-measuring', 'is-wide');
+      navigation.removeAttribute('popover');
+      wide = row.scrollWidth <= width;
+      header.classList.toggle('is-wide', wide);
+      if (!wide) {
+        navigation.setAttribute('popover', 'auto');
+        if (wasOpen) navigation.showPopover();
+        else if (focused && navigation.contains(focused)) toggle.focus();
+      } else if (focused === toggle) {
+        navigation.querySelector('a')?.focus();
+      }
+      syncToggle();
+      requestAnimationFrame(() => header.classList.remove('is-measuring'));
+    };
+
+    const observer = new ResizeObserver(updateLayout);
+    observer.observe(row);
+    observer.observe(navigation);
+    updateLayout();
+  }
+</script>
