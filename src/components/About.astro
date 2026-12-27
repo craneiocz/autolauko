@@ -1,5 +1,5 @@
 ---
-import { ClipboardCheck, MapPin, Phone } from '@lucide/astro';
+import { ClipboardCheck, Gauge, Snowflake } from '@lucide/astro';
 ---
 
 <section id="o-nas" class="section-padding about-section">
@@ -8,39 +8,39 @@ import { ClipboardCheck, MapPin, Phone } from '@lucide/astro';
         <div>
           <p class="eyebrow">O nás</p>
           <h2>
-            Váš autoservis <br />v Černovicích
+            Servis a opravy <br />vozidel
           </h2>
         </div>
         <div class="about-copy">
           <p class="section-lead">
-            Při objednání uveďte model vozu, popis závady a kdy se projevuje.
+            Provádíme údržbu a opravy vozidel, diagnostiku závad a přípravu na STK.
           </p>
           <p>
-            Vedle oprav se věnujeme také klimatizacím a tažným zařízením.
-            Rozsah oprav domluvíme při objednání.
+            Věnujeme se také klimatizacím, tažným zařízením a pneuservisu.
+            Rozsah prací s vámi domluvíme podle stavu vozu.
           </p>
         </div>
       </div>
       <div class="about-facts">
         <div>
-          <Phone size={24} stroke-width={1.5} aria-hidden="true" />
+          <Gauge size={24} stroke-width={1.5} aria-hidden="true" />
           <div>
-            <h3>Popis závady</h3>
-            <p>Uveďte model vozu a kdy se závada projevuje.</p>
+            <h3>Diagnostika závad</h3>
+            <p>Zjištění příčiny potíží a domluva dalšího postupu opravy.</p>
           </div>
         </div>
         <div>
           <ClipboardCheck size={24} stroke-width={1.5} aria-hidden="true" />
           <div>
             <h3>Příprava na STK</h3>
-            <p>Při objednání uveďte termín technické kontroly.</p>
+            <p>Kontrola vozu a opravy před technickou kontrolou.</p>
           </div>
         </div>
         <div>
-          <MapPin size={24} stroke-width={1.5} aria-hidden="true" />
+          <Snowflake size={24} stroke-width={1.5} aria-hidden="true" />
           <div>
-            <h3>Adresa</h3>
-            <p><a href="/kontakt/" class="underline underline-offset-4">Mírová 795/40, Brno-Černovice</a></p>
+            <h3>Servis klimatizací</h3>
+            <p>Servis klimatizace podle potřeb vašeho vozu.</p>
           </div>
         </div>
       </div>
