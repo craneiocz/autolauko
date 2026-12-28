@@ -21,13 +21,13 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-copy">
         <p class="eyebrow">AUTO LAUKÓ · Brno-Černovice</p>
-        <h1 id="home-title">Autoservis, pneuservis a odtah <span>Brno-Černovice</span></h1>
-        <p class="home-lead">Servis a opravy aut, přezutí pneumatik i odtah vozidel pro Brno-Černovice. Potřebujete domluvit opravu nebo převoz auta? Zavolejte nám a společně domluvíme další postup.</p>
+        <h1 id="home-title">Odtah vozidel <span>Brno</span></h1>
+        <p class="home-lead">Potřebujete odtáhnout auto v Brně? Domluvíme vyzvednutí auta a převoz do servisu nebo na dohodnuté místo. Zavolejte a ověřte dostupnost i cenu odtahu.</p>
         <a class="action-primary home-call" href="tel:+420777801118">
           <Phone size={22} stroke-width={1.5} aria-hidden="true" />
-          +420 777 801 118
+          <span><span class="home-call-label">Domluvit odtah</span>+420 777 801 118</span>
         </a>
-        <p class="home-note">Dostupnost a termín po telefonické domluvě.</p>
+        <p class="home-note">Nabízíme také autoservis a pneuservis pro Brno-Černovice.</p>
       </div>
       <figure class="home-photo">
         <Image src={towPhoto} widths={[400, 640, 960, 1536]} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1264px) 50vw, 600px" format="webp" alt="Ilustrační vizualizace odtahového vozidla AUTO LAUKÓ s autem na plošině" fetchpriority="high" loading="eager" />
@@ -39,7 +39,7 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
         <Truck size={28} stroke-width={1.5} aria-hidden="true" />
         <div>
           <h2>Odtah vozidel Brno</h2>
-          <p>Odtah a převoz auta v Brně včetně Černovic, do servisu nebo na dohodnuté místo. Po telefonu domluvíme místo vyzvednutí, možnosti naložení i cenu.</p>
+          <p>Odtah a převoz auta po Brně do servisu nebo na dohodnuté místo. Po telefonu domluvíme místo vyzvednutí, možnosti naložení i cenu.</p>
           <a class="action-text" href="tel:+420777801118">Domluvit odtah <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </article>
@@ -78,6 +78,7 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
   h1 span { display: block; margin-top: 0.3em; color: hsl(var(--primary)); }
   .home-lead { max-width: 30rem; margin-top: 1.5rem; font-size: 1.125rem; color: hsl(var(--muted-foreground)); }
   .home-call { margin-top: 2rem; font-size: clamp(1.125rem, 2.4vw, 1.5rem); padding: 1rem 1.5rem; }
+  .home-call-label { display: block; font-size: 0.875rem; }
   .home-note { margin-top: 1rem; color: hsl(var(--muted-foreground)); font-size: 0.8125rem; }
   .home-photo { overflow: hidden; border-radius: 1.5rem; background: hsl(var(--card)); }
   .home-photo img { width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; }

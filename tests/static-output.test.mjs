@@ -32,7 +32,7 @@ test('homepage provides phone, towing and service without a workshop location', 
 });
 
 test('metadata describes current services without a physical address', () => {
-  assert.match(html, /<title>Odtah, autoservis a pneuservis Brno-Černovice/);
+  assert.match(html, /<title>Odtah vozidel Brno \| AUTO LAUKÓ – Brno-Černovice/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.autolauko\.cz\/"/);
   const match = html.match(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/);
   assert.ok(match);
@@ -46,9 +46,10 @@ test('metadata describes current services without a physical address', () => {
     const anchor = new URL(offer.itemOffered.url).hash.slice(1);
     assert.ok(html.includes(`id="${anchor}"`));
   }
-  assert.match(html, /<h1\b[^>]*>[^<]*Autoservis, pneuservis a odtah[^]*?Brno-Černovice<\/span><\/h1>/);
-  assert.match(html, /name="description" content="[^"]*Brno-Černovice[^"]*diagnostika[^"]*přezutí pneumatik/);
+  assert.match(html, /<h1\b[^>]*>Odtah vozidel <span[^>]*>Brno<\/span><\/h1>/);
+  assert.match(html, /name="description" content="Odtah vozidel Brno[^"]*Černovic[^"]*autoservis a pneuservis/);
   assert.equal(business.hasOfferCatalog.itemListElement.length, 3);
+  assert.equal(business.hasOfferCatalog.itemListElement[0].itemOffered.serviceType, 'Odtah a převoz vozidel');
   assert.equal(readFileSync(resolve(output, 'CNAME'), 'utf8').trim(), 'www.autolauko.cz');
   assert.match(readFileSync(resolve(output, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.autolauko\.cz\/sitemap\.xml/i);
 });

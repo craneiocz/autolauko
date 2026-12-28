@@ -9,8 +9,8 @@ interface Props {
   structuredData?: Record<string, unknown>[];
 }
 const {
-  title = 'Odtah, autoservis a pneuservis Brno-Černovice | AUTO LAUKÓ',
-  description = 'Autoservis, pneuservis a odtah vozidel Brno-Černovice. Opravy aut, diagnostika a přezutí pneumatik po telefonické domluvě. Volejte +420 777 801 118.',
+  title = 'Odtah vozidel Brno | AUTO LAUKÓ – Brno-Černovice',
+  description = 'Odtah vozidel Brno – Brno-Černovice. Převoz auta do servisu nebo na dohodnuté místo. Volejte +420 777 801 118. Také autoservis a pneuservis.',
   socialImage = '/images/odtah/odtah-hero-v3.jpg',
   socialImageAlt = 'Ilustrační vizualizace odtahového vozidla AUTO LAUKÓ',
   structuredData = [],
@@ -46,11 +46,12 @@ const businessSchema = {
         "itemOffered": {
           "@type": "Service",
           "areaServed": serviceArea,
-          "name": "Pneuservis Brno-Černovice",
-          "serviceType": "Pneuservis",
-          "description": "Přezutí pneumatik, vyvážení kol a opravy defektů.",
-          "url": "https://www.autolauko.cz/#pneuservis",
-          "provider": { "@id": "https://www.autolauko.cz/#autoservis" }
+          "name": "Odtah a převoz vozidel Brno-Černovice",
+          "serviceType": "Odtah a převoz vozidel",
+          "url": "https://www.autolauko.cz/#odtah",
+          "provider": {
+            "@id": "https://www.autolauko.cz/#autoservis"
+          }
         }
       },
       {
@@ -72,12 +73,11 @@ const businessSchema = {
         "itemOffered": {
           "@type": "Service",
           "areaServed": serviceArea,
-          "name": "Odtah a převoz vozidel Brno-Černovice",
-          "serviceType": "Odtah a převoz vozidel",
-          "url": "https://www.autolauko.cz/#odtah",
-          "provider": {
-            "@id": "https://www.autolauko.cz/#autoservis"
-          }
+          "name": "Pneuservis Brno-Černovice",
+          "serviceType": "Pneuservis",
+          "description": "Přezutí pneumatik, vyvážení kol a opravy defektů.",
+          "url": "https://www.autolauko.cz/#pneuservis",
+          "provider": { "@id": "https://www.autolauko.cz/#autoservis" }
         }
       }
     ]
