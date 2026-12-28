@@ -40,6 +40,14 @@ test('metadata describes current services without a physical address', () => {
   assert.equal(business['@type'], 'AutoRepair');
   assert.equal(business.telephone, '+420777801118');
   assert.equal(business.address, undefined);
+  assert.ok(business.areaServed.some(area => area.name === 'Brno-Černovice'));
+  for (const offer of business.hasOfferCatalog.itemListElement) {
+    assert.deepEqual(offer.itemOffered.areaServed, business.areaServed);
+    const anchor = new URL(offer.itemOffered.url).hash.slice(1);
+    assert.ok(html.includes(`id="${anchor}"`));
+  }
+  assert.match(html, /<h1\b[^>]*>[^<]*Autoservis, pneuservis a odtah[^]*?Brno-Černovice<\/span><\/h1>/);
+  assert.match(html, /name="description" content="[^"]*Brno-Černovice[^"]*diagnostika[^"]*přezutí pneumatik/);
   assert.equal(business.hasOfferCatalog.itemListElement.length, 3);
   assert.equal(readFileSync(resolve(output, 'CNAME'), 'utf8').trim(), 'www.autolauko.cz');
   assert.match(readFileSync(resolve(output, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.autolauko\.cz\/sitemap\.xml/i);

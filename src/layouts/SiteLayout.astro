@@ -10,13 +10,17 @@ interface Props {
 }
 const {
   title = 'Odtah, autoservis a pneuservis Brno-Černovice | AUTO LAUKÓ',
-  description = 'Odtah vozidel, autoservis a pneuservis Brno-Černovice. Dostupnost a termín domluvte na +420 777 801 118.',
+  description = 'Autoservis, pneuservis a odtah vozidel Brno-Černovice. Opravy aut, diagnostika a přezutí pneumatik po telefonické domluvě. Volejte +420 777 801 118.',
   socialImage = '/images/odtah/odtah-hero-v3.jpg',
   socialImageAlt = 'Ilustrační vizualizace odtahového vozidla AUTO LAUKÓ',
   structuredData = [],
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const socialImageUrl = new URL(socialImage, Astro.site).href;
+const serviceArea = [
+  { '@type': 'City', name: 'Brno' },
+  { '@type': 'AdministrativeArea', name: 'Brno-Černovice' },
+];
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "AutoRepair",
@@ -30,6 +34,9 @@ const businessSchema = {
   "url": "https://www.autolauko.cz/",
   "telephone": "+420777801118",
   "email": "servis@autolauko.cz",
+  "description": description,
+  "image": socialImageUrl,
+  "areaServed": serviceArea,
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Odtah, autoservis a pneuservis",
@@ -38,6 +45,7 @@ const businessSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "areaServed": serviceArea,
           "name": "Pneuservis Brno-Černovice",
           "serviceType": "Pneuservis",
           "description": "Přezutí pneumatik, vyvážení kol a opravy defektů.",
@@ -49,8 +57,10 @@ const businessSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
+          "areaServed": serviceArea,
           "name": "Autoservis Brno-Černovice",
           "serviceType": "Autoservis",
+          "url": "https://www.autolauko.cz/#servis",
           "description": "Servis a opravy vozidel, diagnostika a příprava na STK.",
           "provider": {
             "@id": "https://www.autolauko.cz/#autoservis"
@@ -61,7 +71,8 @@ const businessSchema = {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Odtah a převoz vozidel Brno",
+          "areaServed": serviceArea,
+          "name": "Odtah a převoz vozidel Brno-Černovice",
           "serviceType": "Odtah a převoz vozidel",
           "url": "https://www.autolauko.cz/#odtah",
           "provider": {

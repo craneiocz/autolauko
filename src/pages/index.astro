@@ -21,8 +21,8 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-copy">
         <p class="eyebrow">AUTO LAUKÓ · Brno-Černovice</p>
-        <h1 id="home-title">Odtah a servis<br />vašeho auta.</h1>
-        <p class="home-lead">Potřebujete odvézt auto, domluvit opravu nebo přezout pneumatiky? Zavolejte nám. Společně domluvíme další postup.</p>
+        <h1 id="home-title">Autoservis, pneuservis a odtah <span>Brno-Černovice</span></h1>
+        <p class="home-lead">Servis a opravy aut, přezutí pneumatik i odtah vozidel pro Brno-Černovice. Potřebujete domluvit opravu nebo převoz auta? Zavolejte nám a společně domluvíme další postup.</p>
         <a class="action-primary home-call" href="tel:+420777801118">
           <Phone size={22} stroke-width={1.5} aria-hidden="true" />
           +420 777 801 118
@@ -38,8 +38,8 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
       <article id="odtah">
         <Truck size={28} stroke-width={1.5} aria-hidden="true" />
         <div>
-          <h2>Odtah vozidel</h2>
-          <p>Převoz auta do servisu nebo na dohodnuté místo. Po telefonu domluvíme místo vyzvednutí, možnosti naložení i cenu.</p>
+          <h2>Odtah vozidel Brno</h2>
+          <p>Odtah a převoz auta v Brně včetně Černovic, do servisu nebo na dohodnuté místo. Po telefonu domluvíme místo vyzvednutí, možnosti naložení i cenu.</p>
           <a class="action-text" href="tel:+420777801118">Domluvit odtah <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </article>
@@ -47,7 +47,7 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
         <Wrench size={28} stroke-width={1.5} aria-hidden="true" />
         <div>
           <h2>Autoservis</h2>
-          <p>Opravy vozidel, diagnostika, běžná údržba a příprava na STK. Rozsah práce a termín s vámi domluvíme telefonicky.</p>
+          <p>Opravy vozidel, diagnostika, běžná údržba a příprava na STK. Hledáte autoservis v lokalitě Brno-Černovice? Rozsah opravy a termín s vámi domluvíme telefonicky.</p>
           <a class="action-text" href="tel:+420777801118">Domluvit servis <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </article>
@@ -55,7 +55,7 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
         <CircleDot size={28} stroke-width={1.5} aria-hidden="true" />
         <div>
           <h2>Pneuservis</h2>
-          <p>Přezutí pneumatik, vyvážení kol a opravy defektů. Zavolejte nám a domluvíme rozsah služby i termín.</p>
+          <p>Přezutí pneumatik, vyvážení kol a opravy defektů. Pneuservis pro Brno-Černovice objednáte telefonicky. Domluvíme rozsah služby i termín.</p>
           <a class="action-text" href="tel:+420777801118">Domluvit pneuservis <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </article>
@@ -63,7 +63,7 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
   </main>
   <footer class="home-footer container-custom">
     <div class="home-footer-row">
-      <p>© {new Date().getFullYear()} AUTO LAUKÓ <span>· IČO: 17815240</span></p>
+      <p>© {new Date().getFullYear()} AUTO LAUKÓ · Brno-Černovice <span>· IČO: 17815240</span></p>
       <a href="mailto:servis@autolauko.cz">servis@autolauko.cz</a>
     </div>
   </footer>
@@ -74,7 +74,8 @@ import towPhoto from '../../public/images/odtah/odtah-hero-v3.jpg';
   .home-header-phone { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 0.9375rem; font-weight: 600; }
   .home-header-phone svg { color: hsl(var(--primary)); }
   .home-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); }
-  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 650; letter-spacing: -0.045em; line-height: 1.08; }
+  h1 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 650; letter-spacing: -0.045em; line-height: 1.08; }
+  h1 span { display: block; margin-top: 0.3em; color: hsl(var(--primary)); }
   .home-lead { max-width: 30rem; margin-top: 1.5rem; font-size: 1.125rem; color: hsl(var(--muted-foreground)); }
   .home-call { margin-top: 2rem; font-size: clamp(1.125rem, 2.4vw, 1.5rem); padding: 1rem 1.5rem; }
   .home-note { margin-top: 1rem; color: hsl(var(--muted-foreground)); font-size: 0.8125rem; }
